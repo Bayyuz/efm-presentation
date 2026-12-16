@@ -1,0 +1,23 @@
+.card{background:var(--surface-container);border-radius:28px;padding:3vh 2.2vw}
+.cols{display:flex;gap:1.6vw;align-items:flex-start}
+.cols>*{flex:1}
+.chip{display:inline-block;border:1px solid var(--outline-variant);border-radius:8px;padding:.2em .7em;margin:0 .4em .4em 0;color:var(--on-surface)}
+.big{background:var(--primary-container);color:var(--on-primary-container);border-radius:28px;padding:.35em .9em;font-size:1.25em;width:fit-content}
+.eq{display:flex;flex-wrap:wrap;gap:.8vw;align-items:center}
+ul{list-style:none;padding:0}
+ul.l li{font-size:1.25em;color:var(--on-surface);margin-bottom:.4em}
+ul ul{margin:.2em 0 .3em .4em;padding-left:1em;border-left:2px solid var(--outline-variant)}
+.card>ul>li{margin-bottom:.5em;color:var(--on-surface)}
+.pr{color:var(--primary)}
+.term{background:var(--surface-container);border-radius:28px;padding:3vh 2vw}
+.bar{height:8px;border-radius:4px;background:var(--surface-container-high);overflow:hidden;margin:.6em 0}
+.bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:4px;transition:width 1.2s}
+.bar.on i,.on .bar i{width:100%}
+.bar.slow i{transition:width 12s linear}
+.de,.wm{height:40vh;background:var(--surface-container);border-radius:28px;margin-bottom:1.5vh}
+.de{position:relative}
+.fw{position:absolute;width:48%;height:52%;border-radius:12px}
+.wm{display:flex;padding:1.2vh 1.2vh 1.2vh 0}
+.tw{flex:0 0 0;opacity:0;min-width:0;border-radius:12px;margin-left:0;transition:flex .5s,opacity .5s,margin .5s}
+.tw.on{flex:1;opacity:1;margin-left:1.2vh}
+.c1{background:var(--primary-container)}.c2{background:var(--secondary-container)}.c3{background:var(--tertiary-container)}

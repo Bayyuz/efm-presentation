@@ -1,0 +1,14 @@
+.s>.art{position:absolute;right:3vw;bottom:0;height:82vh;width:auto;max-width:36vw;object-fit:contain;object-position:bottom right;pointer-events:none}
+.s>.art.left{right:auto;left:3vw;object-position:bottom left}
+.s>.art.small{height:55vh}
+.s>.art.big{height:95vh;max-width:45vw}
+.s>.art.bg{inset:0;right:auto;height:100%;width:100%;max-width:none;object-fit:cover;filter:brightness(.35);z-index:-1}
+
+.s>.art[data-x][data-y]{left:calc(var(--x)*100%);top:calc(var(--y)*100%);right:auto;bottom:auto;translate:-50% -50%;max-width:90vw;object-position:center}
+.s>.art[data-size]{height:calc(var(--h)*1vh)}
+
+.s>.art.notbg[data-x][data-y]{left:calc(var(--x)*100%);top:calc(var(--y)*100%);right:auto;bottom:auto;translate:-50% -50%;object-position:center;z-index:-1}
+.s>.art.notbg[data-size]{height:calc(var(--h)*1vh)}
+
+.s>.art.freed[data-x][data-y]{left:calc(var(--x)*100%);top:calc(var(--y)*100%);right:auto;bottom:auto;translate:-50% -50%;object-position:center;z-index:-1}
+.s>.art.freed[data-size]{height:calc(var(--h)*1vh)}

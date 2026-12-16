@@ -1,0 +1,13 @@
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--surface);color:var(--on-surface);font:400 clamp(16px,1.9vw,28px)/1.45 Roboto,"Noto Sans",system-ui,sans-serif}
+.s{position:absolute;isolation:isolate;inset:0;padding:8vh 7vw;display:flex;flex-direction:column;justify-content:center;gap:2.2vh;opacity:0;visibility:hidden;transition:opacity .35s}
+.s.active{opacity:1;visibility:visible}
+.s>*:not(.w){max-width:60vw}
+h1{font-size:clamp(48px,9vw,140px);font-weight:400;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.4vw,68px);font-weight:400;line-height:1.1}
+h3{font-size:1.2em;font-weight:500;color:var(--primary);margin-bottom:.3em}
+p,li{color:var(--on-surface-variant)}
+.m{font-size:.8em}
+.mono{font-family:ui-monospace,"JetBrains Mono","Noto Sans Mono",monospace}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--primary);transition:width .3s}
+#cnt{position:fixed;left:7vw;bottom:3vh;font-size:.6em;color:var(--on-surface-variant)}

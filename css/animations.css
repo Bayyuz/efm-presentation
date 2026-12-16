@@ -1,0 +1,20 @@
+/* ANIMASYONLAR
+   data-i="2"      -> 2. tiklamada belirir (fade in)
+   data-out="4"    -> 4. tiklamada kaybolur (fade out)
+   data-auto       -> slayt acilinca knediliginden belirir
+   data-anim="fade|left|right|zoom"  -> belirme tarzi (bossa asagidan kayarak)
+   style="--delay:.3s;--dur:1s"      -> gecikme ve sure
+   Hepsi birlikte kullanilabilir: data-i="1" data-out="3" data-anim="zoom" */
+[data-out]{transition:opacity var(--dur,.4s) ease}
+[data-i],[data-auto]{opacity:0;transform:translateY(1.2vh);transition:opacity var(--dur,.4s) ease var(--delay,0s),transform var(--dur,.4s) ease var(--delay,0s)}
+[data-anim=fade]{transform:none}
+[data-anim=left]{transform:translateX(-4vw)}
+[data-anim=right]{transform:translateX(4vw)}
+[data-anim=zoom]{transform:scale(.92)}
+[data-i].on,.active [data-auto]{opacity:1;transform:none}
+[data-out].off{opacity:0;transform:none}
+/* daktilo efekti: <span class="t" style="--n:KARAKTER_SAYISI">metin</span> */
+.t{display:inline-block;width:0;overflow:hidden;white-space:nowrap;vertical-align:bottom}
+.active .t.auto,.on .t{animation:ty 1.6s steps(var(--n)) forwards}
+@keyframes ty{to{width:calc(var(--n)*1ch)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}

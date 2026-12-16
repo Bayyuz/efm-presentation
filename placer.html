@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konum aracı</title>
+<style>
+:root{--primary:#a8c8ff;--surface:#111318;--surface-container:#1d2024;--surface-container-high:#282a2f;--on-surface:#e2e2e9;--on-surface-variant:#c4c6d0;--outline-variant:#44474e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;gap:2vh;align-items:center;padding:3vh 3vw;background:var(--surface);color:var(--on-surface);font:16px/1.4 Roboto,"Noto Sans",system-ui,sans-serif}
+#stage{--cols:3;--rows:3;position:relative;width:min(94vw,calc(62vh*16/9));aspect-ratio:16/9;background-color:var(--surface-container);border-radius:28px;overflow:hidden;touch-action:none;
+background-image:linear-gradient(to right,var(--outline-variant) 1px,transparent 1px),linear-gradient(to bottom,var(--outline-variant) 1px,transparent 1px);
+background-size:calc(100%/var(--cols)) 100%,100% calc(100%/var(--rows))}
+#cell{position:absolute;pointer-events:none;background:color-mix(in srgb,var(--primary) 16%,transparent);width:calc(100%/var(--cols));height:calc(100%/var(--rows));left:calc((var(--cx) - 1)*100%/var(--cols));top:calc((var(--cy) - 1)*100%/var(--rows))}
+#ball{position:absolute;left:50%;top:50%;width:44px;height:44px;border-radius:50%;background:var(--primary);translate:-50% -50%;cursor:grab;touch-action:none}
+.row{display:flex;flex-wrap:wrap;gap:1.2em;align-items:center;justify-content:center}
+input[type=number]{width:4.5em;padding:.4em .6em;border-radius:8px;border:1px solid var(--outline-variant);background:var(--surface-container);color:var(--on-surface);font:inherit}
+#out{font-size:2.2em;font-weight:400}
+#code{width:22em;max-width:90vw;padding:.5em .8em;border-radius:8px;border:1px solid var(--outline-variant);background:var(--surface-container);color:var(--on-surface);font:inherit;font-family:ui-monospace,monospace}
+button{padding:.55em 1.4em;border:0;border-radius:999px;background:var(--primary);color:#06305f;font:inherit;font-weight:500;cursor:pointer}
+.m{color:var(--on-surface-variant);font-size:.9em;text-align:center;max-width:46em}
+</style></head><body>
+<div class="row">
+  <label>Sütun (x) <input id="cols" type="number" min="1" value="3"></label>
+  <label>Satır (y) <input id="rows" type="number" min="1" value="3"></label>
+  <label><input id="snap" type="checkbox" checked> Bırakınca hücrenin ortasına oturt</label>
+</div>
+<div id="stage"><div id="cell"></div><div id="ball"></div></div>
+<div id="out"></div>
+<div class="row"><input id="code" readonly><button id="copy">Kopyala</button></div>
+<p class="m" id="exact"></p>
+<p class="m">“2/3” demek: ekran 3 parçaya bölünmüş, 2. parça. Görselin ortası o hücrenin ortasına gelir. Daha ince konum için sütun ve satır sayısını artır (örneğin 15).</p>
+<script>
+const $=id=>document.getElementById(id),st=$('stage'),ball=$('ball');
+let px=.5,py=.5;
+const N=()=>[Math.max(1,Math.floor(+$('cols').value)||1),Math.max(1,Math.floor(+$('rows').value)||1)];
+const idx=(p,n)=>Math.min(n,Math.max(1,Math.floor(p*n)+1));
+function render(){
+  const[c,r]=N(),a=idx(px,c),b=idx(py,r);
+  st.style.setProperty('--cols',c);st.style.setProperty('--rows',r);
+  st.style.setProperty('--cx',a);st.style.setProperty('--cy',b);
+  ball.style.left=px*100+'%';ball.style.top=py*100+'%';
+  $('out').textContent=`x = ${a}/${c}   y = ${b}/${r}`;
+  $('code').value=`data-x="${a}/${c}" data-y="${b}/${r}"`;
+  $('exact').textContent=`Tam konum: x %${(px*100).toFixed(1)}, y %${(py*100).toFixed(1)}`;
+}
+function snap(){const[c,r]=N();px=(idx(px,c)-.5)/c;py=(idx(py,r)-.5)/r}
+function move(e){const b=st.getBoundingClientRect();px=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width));py=Math.min(1,Math.max(0,(e.clientY-b.top)/b.height));render()}
+function drop(){if($('snap').checked)snap();render()}
+ball.onpointerdown=e=>{e.stopPropagation();ball.setPointerCapture(e.pointerId);ball.onpointermove=move;ball.style.cursor='grabbing'};
+ball.onpointerup=()=>{ball.onpointermove=null;ball.style.cursor='grab';drop()};
+st.addEventListener('pointerdown',e=>{if(e.target!==ball){move(e);drop()}});
+['cols','rows','snap'].forEach(id=>$(id).addEventListener('input',drop));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value)}catch{$('code').select();document.execCommand('copy')}$('copy').textContent='Kopyalandı';setTimeout(()=>$('copy').textContent='Kopyala',1200)};
+render();
+</script></body></html>
