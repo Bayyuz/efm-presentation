@@ -10,5 +10,5 @@
 .s>.art.notbg[data-x][data-y]{left:calc(var(--x)*100%);top:calc(var(--y)*100%);right:auto;bottom:auto;translate:-50% -50%;object-position:center;z-index:-1}
 .s>.art.notbg[data-size]{height:calc(var(--h)*1vh)}
 
-.s>.art.freed[data-x][data-y]{left:calc(var(--x)*100%);top:calc(var(--y)*100%);right:auto;bottom:auto;translate:-50% -50%;object-position:center;z-index:-1}
+.s>.art.freed[data-x][data-y]{left:calc(var(--x)*100%);top:calc(var(--y)*100%);right:auto;bottom:auto;translate:-50% -50%;object-position:center}
 .s>.art.freed[data-size]{height:calc(var(--h)*1vh)}
