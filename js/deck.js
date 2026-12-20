@@ -6,7 +6,7 @@ function go(){
   S.forEach((s,i)=>s.classList.toggle('active',i==n));
   q('[data-i]').forEach(e=>e.classList.toggle('on',+e.dataset.i<=k));
   q('[data-out]').forEach(e=>e.classList.toggle('off',k>=+e.dataset.out));
-  bar.style.width=n/(S.length-1)*100+'%';cnt.textContent=(n+1)+' / '+S.length;
+  bar.firstElementChild.style.setProperty('--p',n/(S.length-1)*100+'%');cnt.textContent=(n+1)+' / '+S.length;
   history.replaceState(null,'','#'+(n+1));
 }
 function next(){if(k<max())k++;else if(n<S.length-1){n++;k=0}go()}

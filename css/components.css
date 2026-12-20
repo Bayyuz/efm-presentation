@@ -10,10 +10,17 @@ ul ul{margin:.2em 0 .3em .4em;padding-left:1em;border-left:2px solid var(--outli
 .card>ul>li{margin-bottom:.5em;color:var(--on-surface)}
 .pr{color:var(--primary)}
 .term{background:var(--surface-container);border-radius:28px;padding:3vh 2vw}
-.bar{height:8px;border-radius:4px;background:var(--surface-container-high);overflow:hidden;margin:.6em 0}
-.bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:4px;transition:width 1.2s}
-.bar.on i,.on .bar i{width:100%}
-.bar.slow i{transition:width 12s linear}
+/* Material 3 Expressive: dalgali ilerleme cubugu
+   --p (yuzde) <i> uzerinde animasyonlanir: JS ile cizilen SVG dalga (aktif, uclari duz cizgide), ::after duz iz (track), .bar::after bitis noktasi */
+@property --p{syntax:'<percentage>';inherits:true;initial-value:0%}
+.bar{position:relative;height:14px;margin:.6em 0}
+.bar i{--p:0%;display:block;position:relative;width:100%;height:100%;transition:--p 1.2s cubic-bezier(.2,0,0,1)}
+.bar i svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.bar i svg path{fill:none;stroke:var(--primary);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.bar i::after{content:"";position:absolute;top:50%;translate:0 -50%;height:4px;border-radius:2px;background:var(--secondary-container);left:calc(var(--p) + 6px);right:10px}
+.bar::after{content:"";position:absolute;right:0;top:50%;translate:0 -50%;width:4px;height:4px;border-radius:50%;background:var(--primary)}
+.bar.on i,.on .bar i{--p:100%}
+.bar.slow i{transition:--p 12s linear}
 .de,.wm{height:40vh;background:var(--surface-container);border-radius:28px;margin-bottom:1.5vh}
 .de{position:relative}
 .fw{position:absolute;width:48%;height:52%;border-radius:12px}
