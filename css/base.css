@@ -9,5 +9,6 @@ h3{font-size:1.2em;font-weight:500;color:var(--primary);margin-bottom:.3em}
 p,li{color:var(--on-surface-variant)}
 .m{font-size:.8em}
 .mono{font-family:ui-monospace,"JetBrains Mono","Noto Sans Mono",monospace}
-#bar{position:fixed;top:0;left:0;height:3px;background:var(--primary);transition:width .3s}
+#bar{position:fixed;top:2.5vh;left:7vw;right:7vw;margin:0;z-index:10}
+#bar i{transition:--p .4s cubic-bezier(.2,0,0,1)}
 #cnt{position:fixed;left:7vw;bottom:3vh;font-size:.6em;color:var(--on-surface-variant)}
